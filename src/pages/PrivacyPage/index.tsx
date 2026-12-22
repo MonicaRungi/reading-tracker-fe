@@ -57,12 +57,11 @@ export function PrivacyPage() {
         Se ci chiedi di aggiungere un libro o ci scrivi dal sito, usiamo ciò che invii per
         risponderti e risolvere il problema.
       </p>
-      <h3>Errori e prestazioni dell'app</h3>
+      <h3>Errori dell'app</h3>
       <p>
-        L'app invia rapporti tecnici su errori e tempi di risposta: tipo di problema, modello del
-        telefono, versione del sistema e dell'app e operazioni tecniche precedenti. Servono a
-        correggere i problemi e a rendere Shelfy più veloce. Non vi aggiungiamo il tuo nome o la tua
-        email.
+        Se qualcosa non funziona, l'app può inviare un rapporto tecnico: tipo di errore, modello del
+        telefono, versione del sistema e dell'app e operazioni tecniche precedenti. Serve a
+        correggere i problemi. Non vi aggiungiamo il tuo nome o la tua email.
       </p>
 
       <h2>Su quali basi</h2>
@@ -73,7 +72,7 @@ export function PrivacyPage() {
         </li>
         <li>
           <strong>Per il nostro legittimo interesse</strong> a mantenere Shelfy sicura e
-          funzionante: rapporti tecnici e protezione dagli abusi. Puoi opporti scrivendoci.
+          funzionante: rapporti di errore e protezione dagli abusi. Puoi opporti scrivendoci.
         </li>
         <li>
           <strong>Per obblighi di legge</strong>, quando si applicano.
@@ -91,8 +90,7 @@ export function PrivacyPage() {
           Germania.
         </li>
         <li>
-          <strong>Sentry</strong>: rapporti tecnici su errori e prestazioni, sui suoi server in
-          Germania.
+          <strong>Sentry</strong>: rapporti di errore, sui suoi server in Germania.
         </li>
         <li>
           <strong>Vercel</strong>: pubblica questo sito e ne registra gli accessi tecnici.
@@ -125,7 +123,7 @@ export function PrivacyPage() {
           profilo.
         </li>
         <li>
-          <strong>Rapporti tecnici</strong>: al massimo 90 giorni.
+          <strong>Rapporti di errore</strong>: al massimo 30 giorni.
         </li>
         <li>
           <strong>Segnalazioni e richieste dal sito</strong>: al massimo 12 mesi.
