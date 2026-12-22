@@ -1,637 +1,367 @@
-@import "tailwindcss";
-@import "tw-animate-css";
-@import "shadcn/tailwind.css";
-
-@custom-variant dark (&:is(.dark *));
-
-@theme inline {
-  --shadow-card: var(--card-shadow);
-  --font-heading: var(--font-sans);
-  --font-sans: -apple-system, system-ui, sans-serif;
-  --color-hint: var(--hint);
-  --color-chip: var(--chip);
-  --color-status-to-read-bg: var(--status-to-read-bg);
-  --color-status-to-read-fg: var(--status-to-read-fg);
-  --color-status-reading-bg: var(--status-reading-bg);
-  --color-status-reading-fg: var(--status-reading-fg);
-  --color-status-read-bg: var(--status-read-bg);
-  --color-status-read-fg: var(--status-read-fg);
-  --color-status-abandoned-bg: var(--status-abandoned-bg);
-  --color-status-abandoned-fg: var(--status-abandoned-fg);
-  --color-sidebar-ring: var(--sidebar-ring);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar: var(--sidebar);
-  --color-chart-5: var(--chart-5);
-  --color-chart-4: var(--chart-4);
-  --color-chart-3: var(--chart-3);
-  --color-chart-2: var(--chart-2);
-  --color-chart-1: var(--chart-1);
-  --color-ring: var(--ring);
-  --color-input: var(--input);
-  --color-border: var(--border);
-  --color-destructive: var(--destructive);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-accent: var(--accent);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-muted: var(--muted);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-secondary: var(--secondary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-primary: var(--primary);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-popover: var(--popover);
-  --color-card-foreground: var(--card-foreground);
-  --color-card: var(--card);
-  --color-foreground: var(--foreground);
-  --color-background: var(--background);
-  --radius-sm: calc(var(--radius) * 0.6);
-  --radius-md: calc(var(--radius) * 0.8);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) * 1.4);
-  --radius-2xl: calc(var(--radius) * 1.8);
-  --radius-3xl: calc(var(--radius) * 2.2);
-  --radius-4xl: calc(var(--radius) * 2.6);
+/* Colori: gli stessi token dell'app (shelfy-mobile/src/theme/tokens.ts). */
+@font-face {
+  font-family: "Libre Baskerville";
+  src: url("/fonts/LibreBaskerville_700Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-display: swap;
 }
 
-/*
- * Palette da DESIGN.md §5. Mapping sui token semantici shadcn:
- * --primary = accent corallo (CTA, icone attive, progress bar)
- * --accent  = accent-soft (sfondo pill/chip attivi, card "In lettura")
- * --card    = surface, --border = bd, --foreground = tx, --muted-foreground = tx-sec
- * --hint e gli stati di lettura sono estensioni custom non presenti nei token shadcn di base.
- */
 :root {
-  /* Ombra morbida e calda delle card (shadow-card) */
-  --card-shadow: 0 1px 2px rgb(60 36 24 / 0.05), 0 4px 14px rgb(60 36 24 / 0.07);
-  --background: #ffffff;
-  --foreground: #1b1714;
-  --card: #faf8f6;
-  --card-foreground: #1b1714;
-  --popover: #ffffff;
-  --popover-foreground: #1b1714;
-  --primary: #e0644a;
-  --primary-foreground: #ffffff;
-  --secondary: #f1efec;
-  --secondary-foreground: #1b1714;
-  --muted: #f1efec;
-  --muted-foreground: #938c84;
-  --accent: #fbe9e3;
-  --accent-foreground: #e0644a;
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: #efece9;
-  --input: #efece9;
-  --ring: #e0644a;
-  --hint: #b7afa7;
-  --chip: #f1efec;
-  --status-to-read-bg: #f1efec;
-  --status-to-read-fg: #938c84;
-  --status-reading-bg: #fbe9e3;
-  --status-reading-fg: #e0644a;
-  --status-read-bg: #e3f3e7;
-  --status-read-fg: #2f7d46;
-  --status-abandoned-bg: #f1efec;
-  --status-abandoned-fg: #938c84;
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --radius: 0.75rem;
-  --sidebar: #faf8f6;
-  --sidebar-foreground: #1b1714;
-  --sidebar-primary: #e0644a;
-  --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #fbe9e3;
-  --sidebar-accent-foreground: #e0644a;
-  --sidebar-border: #efece9;
-  --sidebar-ring: #e0644a;
+  color-scheme: light dark;
+  --accent: #e0644a;
+  /* Corallo più scuro per testi e pulsanti: contrasto sufficiente sul chiaro. */
+  --accent-strong: #b8432b;
+  --accent-soft: #fbe9e3;
+  --accent-ring: rgb(224 100 74 / 0.2);
+  --text: #1b1714;
+  --secondary: #6b645d;
+  --border: #e4dad2;
+  --card: #ffffff;
+  --background: #fbf7f2;
+  --error: #b80009;
+  --hint: #7d756d;
+  --shadow: rgb(60 36 24 / 0.1);
 }
 
-.dark {
-  --card-shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 6px 16px rgb(0 0 0 / 0.28);
-  --background: #15161b;
-  --foreground: #f0ede6;
-  --card: #20222a;
-  --card-foreground: #f0ede6;
-  --popover: #20222a;
-  --popover-foreground: #f0ede6;
-  --primary: #e0644a;
-  --primary-foreground: #ffffff;
-  --secondary: #20222a;
-  --secondary-foreground: #f0ede6;
-  --muted: #20222a;
-  --muted-foreground: #9a9aa2;
-  --accent: #3d1a12;
-  --accent-foreground: #e0644a;
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: #2a2c34;
-  --input: #2a2c34;
-  --ring: #e0644a;
-  --hint: #5f5f68;
-  --chip: #20222a;
-  --status-to-read-bg: #20222a;
-  --status-to-read-fg: #9a9aa2;
-  --status-reading-bg: #3d1a12;
-  --status-reading-fg: #e0644a;
-  --status-read-bg: #163321;
-  --status-read-fg: #7fdb98;
-  --status-abandoned-bg: #20222a;
-  --status-abandoned-fg: #9a9aa2;
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --sidebar: #20222a;
-  --sidebar-foreground: #f0ede6;
-  --sidebar-primary: #e0644a;
-  --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #3d1a12;
-  --sidebar-accent-foreground: #e0644a;
-  --sidebar-border: #2a2c34;
-  --sidebar-ring: #e0644a;
-}
-
-/*
- * Temi della mensola (DESIGN.md §16). Indipendenti dal dark mode dell'app:
- * ogni tema definisce i suoi valori una volta sola e non viene ridefinito
- * sotto .dark. Si applicano con data-shelf-theme sul contenitore.
- * --shelf-back          parete di fondo dietro i dorsi
- * --shelf-board         piano della mensola; --shelf-board-light la sua luce
- * --shelf-board-shadow  ombra portata sotto il piano
- * --shelf-plank-grain   venatura del piano (layer di background del ::before)
- * --shelf-wall-grain    pannelli e venatura della parete (layer di shelf-wall)
- * --shelf-placeholder   segnaposto tratteggiato del dorso che si sta spostando
- * --shelf-hint          testo dei suggerimenti sulla parete
- */
-/*
- * Venatura del legno (tutti i temi): rumore SVG inline (feTurbulence) stirato
- * nel verso delle fibre — orizzontale sui piani, verticale sulla parete a
- * pannelli. Ogni tema tinge le venature con i suoi colori; generato una volta,
- * niente immagini da scaricare.
- */
-[data-shelf-theme="wood"] {
-  --shelf-placeholder: rgb(255 255 255 / 35%);
-  --shelf-hint: rgb(255 255 255 / 55%);
-  --shelf-back: #282723;
-  --shelf-board: #8a5a3b;
-  --shelf-board-light: #a97450;
-  --shelf-board-shadow: rgb(35 20 12 / 35%);
-  --shelf-plank-grain:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='480' height='16' preserveAspectRatio='none' viewBox='0 0 480 16'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.004 0.9' numOctaves='3' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 0.1  0 0 0 0 0.05  0 0 0 0 0.02  5 0 0 0 -2.1'/%3E%3C/filter%3E%3Crect width='100%' height='100%' filter='url(%23g)'/%3E%3C/svg%3E"),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='480' height='16' preserveAspectRatio='none' viewBox='0 0 480 16'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.006 0.7' numOctaves='3' seed='3'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 0.85  0 0 0 0 0.65  -4 0 0 0 1.55'/%3E%3C/filter%3E%3Crect width='100%' height='100%' filter='url(%23g)'/%3E%3C/svg%3E");
-  --shelf-wall-grain:
-    repeating-linear-gradient(90deg, transparent 0 55px, rgb(0 0 0 / 28%) 55px 56px, rgb(255 255 255 / 4%) 56px 57px),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='480' preserveAspectRatio='none' viewBox='0 0 64 480'%3E%3Cfilter id='g' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.5 0.004' numOctaves='3' stitchTiles='stitch' seed='11'/%3E%3CfeColorMatrix values='0 0 0 0 0.1  0 0 0 0 0.06  0 0 0 0 0.03  1.6 0 0 0 -0.7'/%3E%3C/filter%3E%3Crect width='100%' height='100%' filter='url(%23g)'/%3E%3C/svg%3E");
-}
-
-[data-shelf-theme="white"] {
-  --shelf-placeholder: rgb(60 45 30 / 30%);
-  --shelf-hint: rgb(60 45 30 / 55%);
-  --shelf-back: #f4f1eb;
-  --shelf-board: #e2ddd4;
-  --shelf-board-light: #f4f0e9;
-  --shelf-board-shadow: rgb(51 43 34 / 14%);
-  --shelf-plank-grain:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='480' height='16' preserveAspectRatio='none' viewBox='0 0 480 16'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.004 0.9' numOctaves='3' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 0.45  0 0 0 0 0.39  0 0 0 0 0.31  3.6 0 0 0 -1.55'/%3E%3C/filter%3E%3Crect width='100%' height='100%' filter='url(%23g)'/%3E%3C/svg%3E"),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='480' height='16' preserveAspectRatio='none' viewBox='0 0 480 16'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.006 0.7' numOctaves='3' seed='3'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  -4 0 0 0 1.6'/%3E%3C/filter%3E%3Crect width='100%' height='100%' filter='url(%23g)'/%3E%3C/svg%3E");
-  --shelf-wall-grain:
-    repeating-linear-gradient(90deg, transparent 0 55px, rgb(60 45 30 / 10%) 55px 56px, rgb(255 255 255 / 55%) 56px 57px),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='480' preserveAspectRatio='none' viewBox='0 0 64 480'%3E%3Cfilter id='g' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.5 0.004' numOctaves='3' stitchTiles='stitch' seed='12'/%3E%3CfeColorMatrix values='0 0 0 0 0.55  0 0 0 0 0.49  0 0 0 0 0.4  1.2 0 0 0 -0.62'/%3E%3C/filter%3E%3Crect width='100%' height='100%' filter='url(%23g)'/%3E%3C/svg%3E");
-}
-
-[data-shelf-theme="night"] {
-  --shelf-placeholder: rgb(255 255 255 / 30%);
-  --shelf-hint: rgb(255 255 255 / 50%);
-  --shelf-back: #171d27;
-  --shelf-board: #242c3b;
-  --shelf-board-light: #313b4d;
-  --shelf-board-shadow: rgb(0 0 0 / 42%);
-  --shelf-plank-grain:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='480' height='16' preserveAspectRatio='none' viewBox='0 0 480 16'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.004 0.9' numOctaves='3' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 0.03  0 0 0 0 0.04  0 0 0 0 0.07  5 0 0 0 -2.1'/%3E%3C/filter%3E%3Crect width='100%' height='100%' filter='url(%23g)'/%3E%3C/svg%3E"),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='480' height='16' preserveAspectRatio='none' viewBox='0 0 480 16'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.006 0.7' numOctaves='3' seed='3'/%3E%3CfeColorMatrix values='0 0 0 0 0.62  0 0 0 0 0.72  0 0 0 0 0.92  -4 0 0 0 1.45'/%3E%3C/filter%3E%3Crect width='100%' height='100%' filter='url(%23g)'/%3E%3C/svg%3E");
-  --shelf-wall-grain:
-    repeating-linear-gradient(90deg, transparent 0 55px, rgb(0 0 0 / 35%) 55px 56px, rgb(255 255 255 / 4%) 56px 57px),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='480' preserveAspectRatio='none' viewBox='0 0 64 480'%3E%3Cfilter id='g' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.5 0.004' numOctaves='3' stitchTiles='stitch' seed='13'/%3E%3CfeColorMatrix values='0 0 0 0 0.02  0 0 0 0 0.03  0 0 0 0 0.05  1.6 0 0 0 -0.7'/%3E%3C/filter%3E%3Crect width='100%' height='100%' filter='url(%23g)'/%3E%3C/svg%3E");
-}
-
-[data-shelf-theme="sage"] {
-  --shelf-placeholder: rgb(40 55 35 / 35%);
-  --shelf-hint: rgb(40 55 35 / 60%);
-  --shelf-back: #d9e0d2;
-  --shelf-board: #87967d;
-  --shelf-board-light: #9eab96;
-  --shelf-board-shadow: rgb(42 53 39 / 20%);
-  --shelf-plank-grain:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='480' height='16' preserveAspectRatio='none' viewBox='0 0 480 16'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.004 0.9' numOctaves='3' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 0.2  0 0 0 0 0.26  0 0 0 0 0.16  4.5 0 0 0 -1.9'/%3E%3C/filter%3E%3Crect width='100%' height='100%' filter='url(%23g)'/%3E%3C/svg%3E"),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='480' height='16' preserveAspectRatio='none' viewBox='0 0 480 16'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.006 0.7' numOctaves='3' seed='3'/%3E%3CfeColorMatrix values='0 0 0 0 0.95  0 0 0 0 1  0 0 0 0 0.88  -4 0 0 0 1.5'/%3E%3C/filter%3E%3Crect width='100%' height='100%' filter='url(%23g)'/%3E%3C/svg%3E");
-  --shelf-wall-grain:
-    repeating-linear-gradient(90deg, transparent 0 55px, rgb(40 55 35 / 14%) 55px 56px, rgb(255 255 255 / 35%) 56px 57px),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='480' preserveAspectRatio='none' viewBox='0 0 64 480'%3E%3Cfilter id='g' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.5 0.004' numOctaves='3' stitchTiles='stitch' seed='14'/%3E%3CfeColorMatrix values='0 0 0 0 0.33  0 0 0 0 0.4  0 0 0 0 0.28  1.3 0 0 0 -0.62'/%3E%3C/filter%3E%3Crect width='100%' height='100%' filter='url(%23g)'/%3E%3C/svg%3E");
-}
-
-[data-shelf-theme="lilac"] {
-  --shelf-placeholder: rgb(60 45 80 / 35%);
-  --shelf-hint: rgb(60 45 80 / 60%);
-  --shelf-back: #ddd3ea;
-  --shelf-board: #9a86b3;
-  --shelf-board-light: #b5a5cb;
-  --shelf-board-shadow: rgb(60 45 80 / 22%);
-  --shelf-plank-grain:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='480' height='16' preserveAspectRatio='none' viewBox='0 0 480 16'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.004 0.9' numOctaves='3' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 0.24  0 0 0 0 0.18  0 0 0 0 0.32  4.5 0 0 0 -1.9'/%3E%3C/filter%3E%3Crect width='100%' height='100%' filter='url(%23g)'/%3E%3C/svg%3E"),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='480' height='16' preserveAspectRatio='none' viewBox='0 0 480 16'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.006 0.7' numOctaves='3' seed='3'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 0.96  0 0 0 0 1  -4 0 0 0 1.5'/%3E%3C/filter%3E%3Crect width='100%' height='100%' filter='url(%23g)'/%3E%3C/svg%3E");
-  --shelf-wall-grain:
-    repeating-linear-gradient(90deg, transparent 0 55px, rgb(60 45 80 / 14%) 55px 56px, rgb(255 255 255 / 35%) 56px 57px),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='480' preserveAspectRatio='none' viewBox='0 0 64 480'%3E%3Cfilter id='g' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.5 0.004' numOctaves='3' stitchTiles='stitch' seed='15'/%3E%3CfeColorMatrix values='0 0 0 0 0.42  0 0 0 0 0.35  0 0 0 0 0.52  1.3 0 0 0 -0.62'/%3E%3C/filter%3E%3Crect width='100%' height='100%' filter='url(%23g)'/%3E%3C/svg%3E");
-}
-
-[data-shelf-theme="terracotta"] {
-  --shelf-placeholder: rgb(90 40 20 / 35%);
-  --shelf-hint: rgb(90 40 20 / 60%);
-  --shelf-back: #dcb29c;
-  --shelf-board: #b5603f;
-  --shelf-board-light: #cd7b59;
-  --shelf-board-shadow: rgb(90 40 20 / 25%);
-  --shelf-plank-grain:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='480' height='16' preserveAspectRatio='none' viewBox='0 0 480 16'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.004 0.9' numOctaves='3' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 0.3  0 0 0 0 0.12  0 0 0 0 0.06  4.5 0 0 0 -1.9'/%3E%3C/filter%3E%3Crect width='100%' height='100%' filter='url(%23g)'/%3E%3C/svg%3E"),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='480' height='16' preserveAspectRatio='none' viewBox='0 0 480 16'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.006 0.7' numOctaves='3' seed='3'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 0.9  0 0 0 0 0.8  -4 0 0 0 1.5'/%3E%3C/filter%3E%3Crect width='100%' height='100%' filter='url(%23g)'/%3E%3C/svg%3E");
-  --shelf-wall-grain:
-    repeating-linear-gradient(90deg, transparent 0 55px, rgb(90 40 20 / 14%) 55px 56px, rgb(255 255 255 / 30%) 56px 57px),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='480' preserveAspectRatio='none' viewBox='0 0 64 480'%3E%3Cfilter id='g' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.5 0.004' numOctaves='3' stitchTiles='stitch' seed='16'/%3E%3CfeColorMatrix values='0 0 0 0 0.55  0 0 0 0 0.33  0 0 0 0 0.24  1.3 0 0 0 -0.62'/%3E%3C/filter%3E%3Crect width='100%' height='100%' filter='url(%23g)'/%3E%3C/svg%3E");
-}
-
-@layer base {
+@media (prefers-color-scheme: dark) {
   :root {
-    --safe-area-inset-top: env(safe-area-inset-top, 0px);
-    --safe-area-inset-bottom: env(safe-area-inset-bottom, 0px);
-  }
-  * {
-    @apply border-border outline-ring/50;
-  }
-  body {
-    @apply bg-background text-foreground;
-  }
-  html {
-    @apply font-sans;
-  }
-}
-
-/* Parete della mensola: fondo del tema con una luce morbida dall'alto. */
-@utility shelf-wall {
-  background:
-    var(--shelf-wall-grain, linear-gradient(transparent, transparent)),
-    linear-gradient(
-      180deg,
-      color-mix(in srgb, var(--shelf-back), white 8%),
-      var(--shelf-back)
-    );
-  /* la parete resta ferma: nel mobile con scroll proprio scorrono solo dorsi e piani */
-}
-
-/*
- * Cornice del mobile: dello stesso materiale dei piani del tema, con luce
- * dall'alto e un'ombra interna (la parete sembra incassata). È un elemento
- * esterno che non scorre: dentro c'è la parete, che ha lo scroll proprio.
- * --shelf-frame-width / --shelf-frame-radius regolano spessore e angoli
- * (anteprime e campioni usano una cornice più sottile);
- * --shelf-frame-radius-bottom, se impostato, vale per i soli angoli inferiori.
- */
-@utility shelf-frame {
-  /* valori interni: chi usa la cornice può sovrascrivere solo le due variabili pubbliche */
-  --shelf-frame-w: var(--shelf-frame-width, 6px);
-  --shelf-frame-r: var(--shelf-frame-radius, 20px);
-  --shelf-frame-rb: var(--shelf-frame-radius-bottom, var(--shelf-frame-r));
-  /* raggi interni: concentrici a quelli esterni */
-  --shelf-frame-ri: max(0px, calc(var(--shelf-frame-r) - var(--shelf-frame-w)));
-  --shelf-frame-rbi: max(0px, calc(var(--shelf-frame-rb) - var(--shelf-frame-w)));
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  padding: var(--shelf-frame-w);
-  border-radius: var(--shelf-frame-r) var(--shelf-frame-r) var(--shelf-frame-rb) var(--shelf-frame-rb);
-  background: linear-gradient(
-    160deg,
-    var(--shelf-board-light),
-    var(--shelf-board) 45%,
-    color-mix(in srgb, var(--shelf-board), black 18%)
-  );
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 18%),
-    0 6px 16px -8px var(--shelf-board-shadow);
-
-  @media (width < 40rem) {
-    --shelf-frame-w: var(--shelf-frame-width, 5px);
-    --shelf-frame-r: var(--shelf-frame-radius, 18px);
-  }
-
-  & > * {
-    border-radius: var(--shelf-frame-ri) var(--shelf-frame-ri) var(--shelf-frame-rbi) var(--shelf-frame-rbi);
-  }
-
-  &::after {
-    content: "";
-    position: absolute;
-    inset: var(--shelf-frame-w);
-    border-radius: var(--shelf-frame-ri) var(--shelf-frame-ri) var(--shelf-frame-rbi) var(--shelf-frame-rbi);
-    box-shadow:
-      inset 0 2px 6px rgb(0 0 0 / 28%),
-      inset 0 0 0 1px rgb(0 0 0 / 12%);
-    pointer-events: none;
+    --accent-strong: #f08a73;
+    --accent-soft: #3d1a12;
+    --text: #f0ede6;
+    --secondary: #a9a9b1;
+    --border: #3a3c46;
+    --card: #20222a;
+    --background: #15161b;
+    --error: #ff8a8c;
+    --hint: #8b8b94;
+    --shadow: rgb(0 0 0 / 0.35);
   }
 }
 
-/* Mobile della mensola nel dettaglio scaffale: righe impilate. */
-@utility shelf-board {
-  display: flex;
-  flex-direction: column;
-  gap: 28px;
-  padding: 24px 16px 32px;
-
-  @media (width < 40rem) {
-    padding-inline: 10px;
-  }
+* {
+  box-sizing: border-box;
 }
 
-/*
- * Riga di dorsi allineati in basso. Il padding orizzontale va tenuto
- * allineato a SHELF_ROW_INSET (lib/shelfLayout.ts), che misura lo spazio utile.
- */
-@utility shelf-books {
-  display: flex;
-  align-items: flex-end;
-  min-height: 190px;
-  padding-inline: 12px;
-  gap: 2px;
-
-  @media (width < 40rem) {
-    min-height: 168px;
-    padding-inline: 6px;
-  }
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--text);
+  font:
+    1rem/1.65 system-ui,
+    -apple-system,
+    sans-serif;
 }
 
-/* Piano della mensola: venatura leggera, bordo frontale e ombra portata. */
-@utility shelf-plank {
-  position: relative;
-  height: var(--plank-height, 14px);
-  border-radius: 3px;
-  background: linear-gradient(
-    180deg,
-    var(--shelf-board-light) 0%,
-    var(--shelf-board) 55%,
-    color-mix(in srgb, var(--shelf-board), black 12%) 100%
-  );
-  box-shadow:
-    0 3px 0 rgb(255 255 255 / 10%) inset,
-    0 8px 12px -7px var(--shelf-board-shadow);
-
-  @media (width < 40rem) {
-    height: var(--plank-height, 11px);
-  }
-
-  &::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    background:
-      var(--shelf-plank-grain, linear-gradient(transparent, transparent)),
-      repeating-linear-gradient(
-        4deg,
-        transparent 0 7px,
-        rgb(255 255 255 / 4%) 8px,
-        transparent 9px 15px
-      );
-    background-size: 100% 100%;
-    pointer-events: none;
-  }
-
-  &::after {
-    content: "";
-    position: absolute;
-    inset: auto 4px -5px;
-    height: 5px;
-    border-radius: 0 0 4px 4px;
-    background: color-mix(in srgb, var(--shelf-board), black 20%);
-  }
+main,
+.site-header,
+.site-footer {
+  width: min(100% - 2.5rem, 44rem);
+  margin-inline: auto;
 }
 
-/*
- * Dorso: dimensioni e colore arrivano da Spine.tsx come custom property
- * (--spine-width, --spine-height, --spine-color), il resto è qui.
- */
-@utility spine {
-  position: relative;
-  flex: 0 0 var(--spine-width);
-  width: var(--spine-width);
-  height: var(--spine-height);
+h1,
+h2 {
+  font-family: "Libre Baskerville", Georgia, serif;
+  line-height: 1.3;
+  text-wrap: balance;
+}
+
+h1 {
+  margin: 1.5rem 0 0.75rem;
+  font-size: clamp(1.6rem, 1.2rem + 2vw, 2.2rem);
+}
+
+h2 {
+  margin: 2.25rem 0 0.5rem;
+  font-size: 1.2rem;
+}
+
+h3 {
+  margin: 1.25rem 0 0.25rem;
+  font-size: 1rem;
+}
+
+p,
+ul,
+ol {
+  margin: 0 0 0.75rem;
+}
+
+li {
+  margin-bottom: 0.35rem;
+}
+
+a {
+  color: var(--accent-strong);
+  text-underline-offset: 0.2em;
+  overflow-wrap: anywhere;
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.skip {
+  position: absolute;
+  left: -999px;
+}
+
+.skip:focus {
+  left: 1rem;
+  top: 1rem;
+}
+
+.site-header {
   display: flex;
   align-items: center;
-  justify-content: center;
-  border-radius: 3px 3px 1px 1px;
-  background:
-    linear-gradient(
-      90deg,
-      rgb(255 255 255 / 10%),
-      transparent 18% 80%,
-      rgb(0 0 0 / 14%)
-    ),
-    var(--spine-color);
-  box-shadow:
-    1px 0 1px rgb(255 255 255 / 12%) inset,
-    -1px 0 1px rgb(0 0 0 / 14%) inset,
-    0 2px 3px rgb(0 0 0 / 16%);
-  transform-origin: bottom center;
+  justify-content: space-between;
+  padding-block: 1.25rem;
 }
 
-@utility spine-title {
-  writing-mode: vertical-rl;
-  text-orientation: mixed;
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-  font-weight: 600;
-  line-height: 1;
-  max-height: calc(100% - 18px);
-}
-
-/*
- * Libro sdraiato: il dorso girato in orizzontale. --spine-width è la lunghezza
- * (quanto il libro è alto), --spine-height lo spessore. La luce cade dall'alto,
- * quindi il volume va dall'alto in basso; a destra si vede il taglio delle pagine.
- */
-@utility spine-lying {
-  position: relative;
-  flex: 0 0 var(--spine-width);
-  width: var(--spine-width);
-  height: var(--spine-height);
+.brand {
   display: flex;
   align-items: center;
-  padding-inline: 8px 12px;
-  border-radius: 1px 3px 3px 1px;
-  background:
-    linear-gradient(
-      180deg,
-      rgb(255 255 255 / 12%),
-      transparent 25% 75%,
-      rgb(0 0 0 / 16%)
-    ),
-    var(--spine-color);
-  box-shadow:
-    0 1px 1px rgb(255 255 255 / 12%) inset,
-    0 -1px 1px rgb(0 0 0 / 14%) inset,
-    0 2px 3px rgb(0 0 0 / 16%);
+  gap: 0.6rem;
+  color: var(--text);
+  font:
+    700 1.15rem "Libre Baskerville",
+    Georgia,
+    serif;
+  text-decoration: none;
 }
 
-@utility spine-lying-title {
+.brand img {
+  border-radius: 9px;
+}
+
+.site-footer {
+  margin-top: 4rem;
+  padding-block: 1.5rem 2.5rem;
+  border-top: 1px solid var(--border);
+  color: var(--secondary);
+  font-size: 0.9rem;
+}
+
+.site-footer nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  margin-bottom: 0.75rem;
+}
+
+.lead {
+  font-size: 1.1rem;
+}
+
+.note,
+.hint {
+  color: var(--secondary);
+  font-size: 0.9rem;
+}
+
+.hero {
+  padding-block: 1rem 2rem;
+  text-align: center;
+}
+
+.hero img {
+  max-width: 70%;
+  height: auto;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  gap: 1rem;
+}
+
+.card {
+  padding: 1.25rem;
+  border-radius: 16px;
+  background: var(--card);
+  box-shadow: 0 3px 14px var(--shadow);
+}
+
+.card h2 {
+  margin-top: 0;
+  font-size: 1.05rem;
+}
+
+.card > p:last-child {
+  margin-bottom: 0;
+}
+
+/* Moduli: stessi componenti dell'app (FormField, ChipGroup, PrimaryButton). */
+form.card {
+  display: grid;
+  gap: 1.25rem;
+  margin-block: 1.5rem;
+  padding: 1.5rem;
+}
+
+form p {
+  margin: 0;
+}
+
+.field {
+  display: grid;
+  gap: 0.5rem;
   min-width: 0;
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.field-label {
+  padding: 0;
+  color: var(--secondary);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+legend.field-label {
+  margin-bottom: 0.5rem;
+}
+
+.field-input {
+  width: 100%;
+  min-height: 48px;
+  padding: 0.7rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--background);
+  color: var(--text);
+  caret-color: var(--accent);
+  font: inherit;
+  line-height: 1.45;
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s;
+}
+
+textarea.field-input {
+  min-height: 8rem;
+  max-height: 24rem;
+  resize: none;
+  field-sizing: content;
+}
+
+.field-input::placeholder {
+  color: var(--hint);
+  opacity: 1;
+}
+
+.field-input:focus {
+  border-color: var(--accent);
+  outline: none;
+  box-shadow: 0 0 0 3px var(--accent-ring);
+}
+
+.field-input[aria-invalid] {
+  border-color: var(--error);
+}
+
+.field-error,
+.form-error {
+  color: var(--error);
+  font-size: 0.875rem;
+}
+
+.form-error:empty {
+  display: none;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.chip {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding-inline: 1.15rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--secondary);
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    background-color 0.15s,
+    color 0.15s;
+}
+
+.chip input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.chip:has(:checked) {
+  border-color: var(--accent-soft);
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+}
+
+.chip:has(:focus-visible) {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.button,
+.button-ghost {
+  min-height: 50px;
+  padding: 0.65rem 2rem;
+  border: 0;
+  border-radius: 12px;
+  font: inherit;
+  cursor: pointer;
+  transition: opacity 0.15s;
+}
+
+/* Bianco su corallo si legge bene solo in grande e in grassetto (contrasto 3,4:1). */
+.button {
+  background: var(--accent);
+  color: #fff;
+  font-size: 1.1875rem;
+  font-weight: 700;
+}
+
+.button-ghost {
+  background: none;
+  color: var(--accent-strong);
   font-weight: 600;
-  line-height: 1;
 }
 
-/*
- * Taglio delle pagine all'estremità del libro sdraiato: rientrato fra i due
- * piatti della copertina (che sporgono sopra e sotto), in ombra verso
- * l'interno, con le pagine appena accennate (righe fitte quasi dello stesso tono).
- */
-@utility spine-pages {
+.button:active,
+.button:disabled,
+.button-ghost:active {
+  opacity: 0.6;
+}
+
+.button:disabled {
+  cursor: progress;
+}
+
+.sent {
+  margin-block: 1.5rem;
+  padding: 2rem 1.5rem 1rem;
+  text-align: center;
+}
+
+.sent h2 {
+  margin: 0.75rem 0 0.25rem;
+  font-size: 1.3rem;
+}
+
+/* Campo esca per i bot: invisibile alle persone. */
+.trap {
   position: absolute;
-  inset-block: 2px;
-  right: 0;
-  width: 3px;
-  background:
-    linear-gradient(90deg, rgb(0 0 0 / 28%), transparent 70%),
-    repeating-linear-gradient(180deg, rgb(0 0 0 / 7%) 0 0.5px, transparent 0.5px 1.5px),
-    linear-gradient(180deg, #d8ccb4, #ece2cd 35% 65%, #d3c6ad);
-  box-shadow: inset 0 1px 0 rgb(0 0 0 / 18%), inset 0 -1px 0 rgb(0 0 0 / 18%);
-}
-
-/*
- * Dorso fotografato: la foto è lo sfondo (non un <img>, che su iOS con la
- * pressione lunga si ingrandisce o si seleziona) e prende le stesse luci e
- * ombre del dorso generato. Senza --spine-image resta il segnaposto grigio.
- */
-@utility spine-photo {
-  position: relative;
-  flex: 0 0 var(--spine-width);
-  width: var(--spine-width);
-  height: var(--spine-height);
-  border-radius: 3px 3px 1px 1px;
-  background:
-    linear-gradient(
-      90deg,
-      rgb(255 255 255 / 10%),
-      transparent 18% 80%,
-      rgb(0 0 0 / 14%)
-    ),
-    var(--spine-image, none) center / cover no-repeat,
-    rgb(128 128 128 / 25%);
-  box-shadow:
-    1px 0 1px rgb(255 255 255 / 12%) inset,
-    -1px 0 1px rgb(0 0 0 / 14%) inset,
-    0 2px 3px rgb(0 0 0 / 16%);
-}
-
-/*
- * Dorso fotografato di un libro sdraiato: la foto (verticale) è ruotata di 90°
- * in ::before, la luce dall'alto come in spine-lying sta in ::after, sopra la foto.
- * --spine-width è la lunghezza, --spine-height lo spessore.
- */
-@utility spine-photo-lying {
-  position: relative;
-  flex: 0 0 var(--spine-width);
-  width: var(--spine-width);
-  height: var(--spine-height);
-  overflow: hidden;
-  border-radius: 1px 3px 3px 1px;
-  background: rgb(128 128 128 / 25%);
-  box-shadow: 0 2px 3px rgb(0 0 0 / 16%);
-
-  &::before {
-    content: "";
-    position: absolute;
-    left: 50%;
-    top: 50%;
-    width: var(--spine-height);
-    height: var(--spine-width);
-    translate: -50% -50%;
-    rotate: -90deg;
-    background: var(--spine-image, none) center / cover no-repeat;
-  }
-
-  &::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    background: linear-gradient(
-      180deg,
-      rgb(255 255 255 / 12%),
-      transparent 25% 75%,
-      rgb(0 0 0 / 16%)
-    );
-    box-shadow:
-      0 1px 1px rgb(255 255 255 / 12%) inset,
-      0 -1px 1px rgb(0 0 0 / 14%) inset;
-  }
-}
-
-@utility pt-safe {
-  padding-top: env(safe-area-inset-top);
-}
-
-@utility pb-safe {
-  padding-bottom: env(safe-area-inset-bottom);
-}
-
-@keyframes scan {
-  0% {
-    top: 10%;
-  }
-  50% {
-    top: 85%;
-  }
-  100% {
-    top: 10%;
-  }
-}
-
-@keyframes goal-pop {
-  0% {
-    opacity: 0;
-    transform: scale(0.6);
-  }
-  60% {
-    opacity: 1;
-    transform: scale(1.12);
-  }
-  100% {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-
-.animate-goal-pop {
-  display: inline-block;
-  animation: goal-pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .animate-goal-pop {
-    animation: none;
-  }
-}
-
-.animate-scan {
-  position: absolute;
-  left: 0;
-  right: 0;
-  animation: scan 2.5s ease-in-out infinite;
+  left: -9999px;
 }
