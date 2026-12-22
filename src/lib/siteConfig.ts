@@ -12,5 +12,5 @@ export const siteConfig: {
   ownerName: "Monica Rungi",
   supportEmail: "shelfy.supporto@gmail.com",
   /** Data di entrata in vigore di privacy e termini, es. "10 gennaio 2027". */
-  legalDate: null,
+  legalDate: "23 dicembre 2026",
 };
