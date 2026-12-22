@@ -1,75 +1,25 @@
-# React + TypeScript + Vite
+# Sito di Shelfy
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
-
-Currently, two official plugins are available:
-
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+Pagine pubbliche dell'app: presentazione, privacy, termini, eliminazione account e supporto.
+React + Vite, pubblicato su Vercel. La build scrive anche l'HTML di ogni pagina
+(`scripts/prerender.mjs`), così i testi si leggono senza JavaScript.
 
 ```
-
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+src/routes.ts          # elenco delle pagine: percorso, titolo, descrizione
+src/pages/<Name>Page/  # una cartella per pagina
+src/components/        # layout/ (intestazione, piè di pagina), shared/ (modulo, email, data)
+src/lib/siteConfig.ts  # nome, email, data dei testi legali
+src/lib/supportRequest.ts  # invio dei moduli alla Edge Function `support-request`
+public/sw.js           # spegne la vecchia PWA installata: non rimuovere
 ```
+
+`pnpm dev`, `pnpm lint`, `pnpm build`. In produzione la build si ferma se in `siteConfig.ts` manca un dato.
+Variabili: `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY`.
+
+Se cambia il modo in cui l'app usa i dati (nuovi servizi, nuovi dati, tempi di conservazione)
+vanno aggiornati `PrivacyPage`, la data in `siteConfig.ts` e le dichiarazioni negli store.
+
+## La vecchia PWA
+
+Il codice è nel tag `pwa-finale` (`git show pwa-finale:src/...`). `DESIGN.md` e `CONTEXT.md`
+la descrivono e restano il riferimento per l'app (`shelfy-mobile`).
